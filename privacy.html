@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orgdude: Privacy Policy</title>
+<style>:root{color-scheme:light dark;--bg:#fff;--text:#18181b;--muted:#52525b;--line:#e4e4e7;--accent:#3f4bd8}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--text:#f4f4f5;--muted:#a1a1aa;--line:#2a2a2e;--accent:#a3abff}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px}
+.meta{color:var(--muted);margin:0 0 24px}ul{padding-left:22px}li{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}a{color:var(--accent)}code{font-size:.92em}
+@media(max-width:560px){table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:2px 0}td:first-child{font-weight:600}tr{border-bottom:1px solid var(--line);padding:8px 0}}</style>
+</head>
+<body>
+<main>
+<h1>Orgdude: Privacy Policy</h1>
+<p class="meta">Last updated: 28 December 2026 · Applies to version 1.8.1 and later</p>
+<p>Orgdude is a browser extension for people who work in many Salesforce orgs. It stores your org logins, logs you in, lets an administrator log in as another user, colours each org, and lets you view, query, edit, import and copy records in the orgs you are signed in to. It was called Loginforce for Salesforce before.</p>
+<p><strong>In short:</strong> there is no Orgdude server, and nothing is sent to its author. Your data stays in your browser and goes only to the Salesforce orgs you work in. The one exception is sync between your computers, which is off until you switch it on and uses your browser's own sync. There are no analytics, ads or tracking.</p>
+<h2>What the extension stores, and where</h2>
+<table><thead><tr><th>Data</th><th>Where it is kept</th><th>Why</th></tr></thead><tbody>
+<tr><td>Org list: the name you gave each org, username, login address, start page, colour, folder</td><td>On this device. Also in your browser account if you switch sync on</td><td>To show your orgs and log you in</td></tr><tr><td>Saved Salesforce passwords</td><td>On this device, encrypted (AES-GCM). The encryption key is itself encrypted with your master password (PBKDF2-SHA256, 600,000 rounds). Also in your browser account, encrypted, if you switch password sync on</td><td>To fill Salesforce's login page for you</td></tr><tr><td>Authenticator keys you choose to save</td><td>On this device only, encrypted like saved passwords</td><td>To type Salesforce's authenticator code for you. Only the 6-digit code is entered on the page</td></tr><tr><td>Your master password</td><td>Never stored</td><td>To protect saved passwords and authenticator keys</td></tr><tr><td>A username and password read from Salesforce's login page and not saved yet</td><td>In the browser's session memory, not encrypted, for at most 10 minutes at each step</td><td>To offer to save the login</td></tr><tr><td>The fields you choose to see first, saved queries, theme and other display settings</td><td>On this device. Also in your browser account if you switch sync on</td><td>To remember your setup</td></tr><tr><td>Query history and open query tabs: the text of your queries and the org they ran in</td><td>On this device only</td><td>So you can run a query again</td></tr><tr><td>The last five users you logged in as in each org: user ID, username and name</td><td>On this device only</td><td>To offer them again</td></tr><tr><td>Short-lived state: which org and user a tab shows, a login in progress, which tabs have the record panel open</td><td>In the browser's session storage, cleared when the browser closes</td><td>To show the right org and user, and to keep the panel open</td></tr><tr><td>That a saved login did not go through</td><td>On this device only</td><td>To show it next to the org</td></tr>
+</tbody></table>
+<p>Org names, usernames, login addresses, colours, saved queries and query history are not encrypted by the extension. Only passwords and authenticator keys are.</p>
+<p>You choose how often the master password is asked for. If you choose once a week, once a month or never, the extension keeps a key on this device that opens the saved passwords without it, so someone with a copy of your browser profile could open them too.</p>
+<h2>Records in your Salesforce orgs</h2>
+<p>When you open the record panel, run a query, import, edit, delete or copy, the extension requests the data from the Salesforce org and shows it to you. It does this with your own session, so your Salesforce permissions decide what you can see and change. Records and query results are not saved to disk by the extension. When you send rows from a query or a copy to Import, they are held in the browser's session memory, which is cleared when the browser closes. Records leave the page only when you copy them to the clipboard, export them to a file, or copy them to another Salesforce org that you choose and are signed in to.</p>
+<p>The text of your queries is kept in the query history. If you type personal data into a query, such as an email address, it is part of that text.</p>
+<h2>Sync between your computers</h2>
+<p>Sync is off until you switch it on in Settings, on each computer. It uses your browser's own extension sync and the account the browser is signed in to, for example your Google account in Chrome. That provider stores the synced data under its own terms.</p>
+<ul>
+<li><strong>Synced:</strong> the org list with usernames, login addresses, folders and colours, your chosen fields, saved queries, display settings, and a name for each computer that syncs. The extension does not encrypt these itself, so the provider of your browser account may be able to read them.</li>
+<li><strong>Synced only if you also switch on password sync:</strong> saved passwords. They are encrypted before they leave your computer, with a key protected by your master password (PBKDF2-SHA256, 5,000,000 rounds). Neither the provider nor the author can read them without your master password, so choose a long one.</li>
+<li><strong>Never synced:</strong> authenticator keys, your master password, query history, open query tabs, Salesforce sessions and records.</li>
+</ul>
+<p>Switching sync off stops it on that computer. The copy in your browser account stays until you delete it there. In Chrome, use "Delete data" at <a href="https://chrome.google.com/sync">chrome.google.com/sync</a>, which deletes all your synced Chrome data, not only this extension's.</p>
+<h2>Logins you make on Salesforce's login page</h2>
+<p>On <code>login.salesforce.com</code>, <code>test.salesforce.com</code> and addresses ending in <code>.my.salesforce.com</code>, the extension reads the username and password fields when the login form is sent, whether you typed them or your browser filled them in. It uses them only to offer to save that login. There is no setting to turn this off. In incognito it reads neither field and only notices that the form was sent.</p>
+<p>What was read is held in the browser's session memory, not encrypted, also while the extension is locked, and is not sent anywhere. Each step lasts at most 10 minutes: from sending the form until the offer appears, while the offer waits for your answer, and, if you chose to save while the extension was locked, until you unlock it. It is deleted earlier when, for example, you choose "Not now", it is saved, or the tab or browser closes. It is written to disk only if you save it, and then encrypted.</p>
+<h2>Authenticator codes</h2>
+<p>For an org with a saved key, in a login you start from the extension where it fills in your password, it types the authenticator code when Salesforce asks for it, once per login. If Salesforce shows another verification method first, it uses Salesforce's own pages to get to the code. It never approves or answers another method.</p>
+<h2>Salesforce session cookies</h2>
+<p>The extension reads the Salesforce session cookies of orgs you are signed in to. It uses each one only for requests to that same org and to list the orgs you can work in, and never keeps it in its own storage.</p>
+<p>When you choose to log in as a user in incognito, it copies that org's cookies from your normal browser windows into the browser's incognito session. The copy stays in your browser and ends when that tab logs out, when you go back to your own user, or when you close all incognito windows. While that tab is open, the extension blocks Salesforce's logout page in it, so that logging out there does not end your own session.</p>
+<h2>Data about other people in your orgs</h2>
+<p>When you search for a user to log in as, the extension asks your org for matching names, usernames, roles and profiles. Search results are not stored. The last five users you logged in as in each org are kept on this device.</p>
+<h2>Import, backup and clipboard</h2>
+<p>Files you import, and text you paste, are read on your device. Rows you import into Salesforce go to the org you chose. A backup is a file you save yourself, encrypted with a password you set. It can hold your org list, passwords, setup, query history and open query tabs, and never authenticator keys. The extension writes to the clipboard only when you use a copy button or menu.</p>
+<h2>What the extension never does</h2>
+<ul><li>It does not sell your data or share it with advertisers, data brokers or anyone else.</li><li>It does not use your data for advertising, profiling, creditworthiness or lending.</li><li>It does not collect your browsing history, and it runs only on Salesforce domains.</li><li>It does not load or run code from outside the extension package.</li></ul>
+<p>The use of information received through the extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>Your control</h2>
+<p>You can edit or remove any saved org, password, key or query at any time, lock the extension, and switch sync off. Uninstalling the extension deletes what it stored on that device. It does not delete a synced copy in your browser account, or files you saved.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published at this address with a new date. If the way the extension handles your data changes, the extension also tells you.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:tymek.milo@gmail.com">tymek.milo@gmail.com</a></p>
+<p class="meta">Orgdude is an independent tool. It is not affiliated with, sponsored or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.</p>
+</main>
+</body>
+</html>
